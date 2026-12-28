@@ -1,0 +1,72 @@
+{
+  "aapt2": {
+    "url": "https://dl.google.com/android/repository/build-tools_r35_macosx.zip",
+    "entry": "android-15/aapt2",
+    "sha256": "729a6a8deba828992c50cb448d4ef3947003ec5a0d1deead7534897c8fc3486f"
+  },
+  "android.jar": {
+    "url": "https://dl.google.com/android/repository/platform-35_r02.zip",
+    "entry": "android-35/android.jar",
+    "sha256": "4566663c3876e022b4fa4ced8c8697c4ab1688267f090114fd92d027b32e619b"
+  },
+  "annotations.jar": {
+    "url": "https://repo.maven.apache.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.jar",
+    "entry": null,
+    "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+  },
+  "apksigner.jar": {
+    "url": "https://dl.google.com/android/repository/build-tools_r35_macosx.zip",
+    "entry": "android-15/lib/apksigner.jar",
+    "sha256": "00ef9948f843fe395d2440ae3ef41405b8040a6d5d46493bd1902ac0ee6deae7"
+  },
+  "kotlin-compiler-embeddable.jar": {
+    "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-compiler-embeddable/2.3.10/kotlin-compiler-embeddable-2.3.10.jar",
+    "entry": null,
+    "sha256": "ac6a182785345380b5db5085dbeea3f5f0e925e2e100e54ab059b5787d4f6e40"
+  },
+  "kotlin-daemon-embeddable.jar": {
+    "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-daemon-embeddable/2.3.10/kotlin-daemon-embeddable-2.3.10.jar",
+    "entry": null,
+    "sha256": "3597117800e60923bcadd0187fa5dbcaa66f82900829d6925d1ea41dd7e27a30"
+  },
+  "kotlin-reflect.jar": {
+    "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-reflect/1.6.10/kotlin-reflect-1.6.10.jar",
+    "entry": null,
+    "sha256": "3277ac102ae17aad10a55abec75ff5696c8d109790396434b496e75087854203"
+  },
+  "kotlin-script-runtime.jar": {
+    "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-script-runtime/2.3.10/kotlin-script-runtime-2.3.10.jar",
+    "entry": null,
+    "sha256": "d0b3b08ecf8901c6610aa0e8efb29db3731bfbd96afd4f987cc817016b1e003e"
+  },
+  "kotlin-stdlib.jar": {
+    "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.3.10/kotlin-stdlib-2.3.10.jar",
+    "entry": null,
+    "sha256": "f61662c6d3a2f8ef5bd34362a02d877772c39f393cd394feb259dfaf7f4d8437"
+  },
+  "kotlinx-coroutines-core-jvm.jar": {
+    "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.jar",
+    "entry": null,
+    "sha256": "9860906a1937490bf5f3b06d2f0e10ef451e65b95b269f22daf68a3d1f5065c5"
+  },
+  "libc++.dylib": {
+    "url": "https://dl.google.com/android/repository/build-tools_r35_macosx.zip",
+    "entry": "android-15/lib64/libc++.dylib",
+    "sha256": "69b917311a74be27d934c5d6b4341466c017dd2c1aa961940bf5791a7dbc95c2"
+  },
+  "onnxruntime-android.aar": {
+    "url": "https://repo.maven.apache.org/maven2/com/microsoft/onnxruntime/onnxruntime-android/1.22.0/onnxruntime-android-1.22.0.aar",
+    "entry": null,
+    "sha256": "04a4617a9c797cf49225595e45b5546081cb34c86ac817581141577d3b7dbfe2"
+  },
+  "r8.jar": {
+    "url": "https://dl.google.com/dl/android/maven2/com/android/tools/r8/8.13.19/r8-8.13.19.jar",
+    "entry": null,
+    "sha256": "7712edbae6a71f35937ffc1bd5f4c202919ef2a5e58d3c3544015a868a3cf457"
+  },
+  "zipalign": {
+    "url": "https://dl.google.com/android/repository/build-tools_r35_macosx.zip",
+    "entry": "android-15/zipalign",
+    "sha256": "ea862f622391afb05568179f5dbe941a6ecbc19238e9819d14747296190e8a44"
+  }
+}
