@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">追剧助手</string>
-    <string name="service_info">仅用于抖音短剧。开启辅助后读取前台抖音界面，确认出现继续观看提示或短剧内直播预览后上滑一次。可选离线识别会截取当前屏幕或窗口，在本机分析底部提示栏及中下方直播入口区域，不保存、不上传。可随时在应用中暂停。</string>
+    <string name="service_info">仅用于抖音短剧。开启辅助后读取前台抖音界面，确认继续观看提示、短剧直播预览或特定商品卡后上滑。可选离线识别会截取当前屏幕或窗口，在本机分析底部提示、商品按钮、短剧栏和中下方直播入口。截图不保存、不上传。可随时在应用中暂停。</string>
     <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
         <item name="android:windowBackground">#101317</item>
         <item name="android:colorAccent">#94EAC8</item>

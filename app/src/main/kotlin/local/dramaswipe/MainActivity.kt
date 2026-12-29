@@ -131,14 +131,14 @@ class MainActivity : Activity() {
             }
             visionRow.place(vision,width=-2)
             controls.label(if (Build.VERSION.SDK_INT >= 30)
-                "读不到提示控件时，截取前台抖音窗口或屏幕，只分析底部提示栏和中下方的直播入口区域。截图不保存、不上传。"
+                "读不到提示控件时，截取前台抖音窗口或屏幕，只分析底部提示、商品按钮、短剧栏和中下方的直播入口。截图不保存、不上传。"
                 else "Android 10 仅支持控件识别。图像识别需要 Android 11 或更高版本。",13,sub)
             val stats = section(16,18,panel)
             val totals = stats.section(row=true)
             totals.label("累计上滑",15,ink,true,weight=1f)
             counter = totals.label("",18,mint,true)
             recent = stats.label("",13,sub,top=7)
-            label("使用时保持竖屏全屏播放。离开抖音或锁屏后自动暂停，回到抖音后恢复。只在继续看剧提示或短剧直播预览出现时上滑，不点击商品或直播入口。",13,sub,top=18)
+            label("请竖屏全屏播放短剧，离开抖音或锁屏后自动暂停。开启离线识别后，还能识别短剧栏上方带红色「查看详情」按钮的商品卡。只上滑，不点击商品或直播入口。",13,sub,top=18)
             label("使用说明与开源许可  ›",14,mint,true,top=8).apply {
                 minHeight = dp(48)
                 gravity = Gravity.CENTER_VERTICAL
@@ -163,8 +163,8 @@ class MainActivity : Activity() {
     }
 
     private fun about() {
-        AlertDialog.Builder(this).setTitle("追剧助手  1.1.1")
-            .setMessage("适用于抖音标准版竖屏短剧。识别到继续看剧提示，或在短剧中识别到「点击进入直播间」，两次确认后上滑。如果提示持续存在，间隔至少 12 秒再确认，最多补滑一次。单独看到「直播中」不会上滑。若遇到无法识别的画面，请手动滑动。\n\n自动化操作可能受到平台限制。累计次数表示系统完成手势，不代表下一集已成功播放。\n\n本机保存开关、计数和最近一次运行结果。最近 48 条诊断状态只留在内存中，不含截图和识别文字。无网络权限，无第三方订阅。\n\n复用 GKD v1.13.2 的选择器及手势实现，按 GPL-3.0-only 提供。识别采用 PP-OCRv4、RapidOCR 模型及 ONNX Runtime。")
+        AlertDialog.Builder(this).setTitle("追剧助手  1.2.0")
+            .setMessage("支持抖音标准版竖屏短剧中的继续看剧提示和直播预览。开启离线识别后，还支持短剧选集栏上方带红色「查看详情」按钮的商品卡。单独看到「直播中」或「查看详情」不会上滑。\n\n识别到倒计时会等待，同类画面确认两次后才上滑。如果提示持续存在，间隔至少 12 秒再确认，最多补滑一次。\n\n自动化操作可能受到平台限制。累计次数表示系统完成手势，不代表下一集已成功播放。\n\n本机保存开关、计数和最近一次运行结果。最近 48 条诊断状态只留在内存中，不含截图和识别文字。无网络权限，无第三方订阅。\n\n复用 GKD v1.13.2 的选择器及手势实现，按 GPL-3.0-only 提供。识别采用 PP-OCRv4、RapidOCR 模型及 ONNX Runtime。")
             .setPositiveButton("知道了",null)
             .setNeutralButton("许可文本") { _,_ ->
                 val names = assets.list("licenses").orEmpty()
@@ -186,7 +186,7 @@ class MainActivity : Activity() {
         }
         subtitle.text = when {
             !ready -> "先开启系统无障碍服务，再回来启动辅助。"
-            running -> "打开抖音短剧。遇到继续看剧提示或直播预览时，助手会帮你上滑一次。"
+            running -> "打开抖音短剧，助手会在确认符合条件的提示或广告后上滑。"
             else -> "开启后，在前台抖音中识别继续看剧提示和短剧直播预览。"
         }
         action.text = when {

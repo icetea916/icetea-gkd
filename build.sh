@@ -35,7 +35,7 @@ if [[ ! -e "$key" && ! -e .local/signing.pass ]]; then
   keytool -genkeypair -keystore "$key" -storetype PKCS12 -storepass:file .local/signing.pass \
     -alias drama -keyalg RSA -keysize 3072 -validity 10000 -dname 'CN=DramaSwipe local build' -noprompt
 fi
-out=build/DramaSwipe-1.1.1.apk
+out=build/DramaSwipe-1.2.0.apk
 java -jar "$D/apksigner.jar" sign --ks "$key" --ks-pass file:.local/signing.pass \
   --ks-key-alias drama --v4-signing-enabled false --out "$out" build/aligned.apk
 java -jar "$D/apksigner.jar" verify -v "$out"

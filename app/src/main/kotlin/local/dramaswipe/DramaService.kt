@@ -276,17 +276,19 @@ class DramaService : AccessibilityService(), SharedPreferences.OnSharedPreferenc
                     (!useImage || prefs.usingOcr)
                 if (matches && active() && token == epoch.get() &&
                     SystemClock.elapsedRealtime() - done < 500 && SystemClock.elapsedRealtime() - touchedAt >= 1000) {
-                    // Stay to the left of the live room entrance, even if the swipe is interrupted.
+                    // Start above the product card or to the left of a live preview button.
                     val x = page.width * (if (signal == Signal.LIVE) .21f else .43f)
+                    val startY = page.height * (if (signal == Signal.PRODUCT) .64f else .71f)
                     mark("dispatch $signal")
                     val ok = try {
-                        awaitSwipe(x, page.height*.71f, x, page.height*.28f, 340L)
+                        awaitSwipe(x, startY, x, page.height*.28f, 340L)
                     } finally {
                         gate.dispatched(page, signal, SystemClock.elapsedRealtime())
                     }
                     mark("finished $signal ok=$ok tries=${gate.tries}")
                     val method = when {
                         signal == Signal.LIVE -> "短剧直播预览"
+                        signal == Signal.PRODUCT -> "短剧商品卡"
                         useImage -> "离线识别"
                         else -> "界面控件"
                     }

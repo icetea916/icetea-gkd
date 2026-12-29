@@ -58,25 +58,38 @@ data class Scan(
     }
 
     fun signal(image: Visual = Visual()): Signal = when {
-        blocked -> Signal.UNCERTAIN
+        blocked || image.countdown -> Signal.UNCERTAIN
         prompt -> Signal.NODES
         image.prompt -> Signal.IMAGE
         (drama || image.footer) && (entrance || image.entrance) -> Signal.LIVE
+        // For a product card require both labels from the very same screenshot.
+        image.footer && image.product -> Signal.PRODUCT
         else -> Signal.NONE
     }
 }
 
-data class Visual(val prompt: Boolean = false, val footer: Boolean = false, val entrance: Boolean = false)
-enum class Signal { NONE, NODES, IMAGE, LIVE, UNCERTAIN }
+data class Visual(
+    val prompt: Boolean = false,
+    val footer: Boolean = false,
+    val entrance: Boolean = false,
+    val product: Boolean = false,
+    val countdown: Boolean = false
+)
+enum class Signal {
+    NONE, NODES, IMAGE, LIVE, PRODUCT, UNCERTAIN;
+
+    // The same continue prompt can alternate between accessibility text and OCR.
+    val kind get() = if (this == IMAGE) NODES else this
+}
 enum class Step { IDLE, CONFIRM, SWIPE, HOLD }
 
 // A decision is only a proposal. A final window recheck may still veto it.
 class SwipeGate {
     private var candidate: Page? = null
-    private var candidateLive = false
+    private var candidateKind = Signal.NONE
     private var first = 0L
     private var attemptedPage: Page? = null
-    private var attemptedLive = false
+    private var attemptedKind = Signal.NONE
     private var attempts = 0
     private var lastSwipe = -COOLDOWN_MS
     private var absentSince: Long? = null
@@ -89,10 +102,9 @@ class SwipeGate {
     }
 
     fun dispatched(page: Page, signal: Signal, now: Long) {
-        val live = signal == Signal.LIVE
-        attempts = if (page == attemptedPage && live == attemptedLive) attempts + 1 else 1
+        attempts = if (page == attemptedPage && signal.kind == attemptedKind) attempts + 1 else 1
         attemptedPage = page
-        attemptedLive = live
+        attemptedKind = signal.kind
         lastSwipe = now
         interrupt()
     }
@@ -116,11 +128,11 @@ class SwipeGate {
         }
         absentSince = null
         // If Douyin bounced back, allow one freshly confirmed retry after the cooldown.
-        val same = page == attemptedPage && (signal == Signal.LIVE) == attemptedLive
+        val same = page == attemptedPage && signal.kind == attemptedKind
         if (now - lastSwipe < COOLDOWN_MS || (same && attempts >= 2)) return Step.HOLD
-        if (candidate != page || candidateLive != (signal == Signal.LIVE) || now - first > 3500L) {
+        if (candidate != page || candidateKind != signal.kind || now - first > 3500L) {
             candidate = page
-            candidateLive = signal == Signal.LIVE
+            candidateKind = signal.kind
             first = now
             return Step.CONFIRM
         }
